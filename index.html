@@ -89,6 +89,8 @@
       color: #fff; background: #fff; box-shadow: var(--shadow);
     }
     .hero-project img { position: absolute; inset: 0; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .hero-project.member { background: linear-gradient(145deg, #f8eee1, #dec8af); }
+    .hero-project.member img { object-fit: contain; padding: 9%; }
     .hero-project:hover img { transform: scale(1.035); }
     .hero-project::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(27,13,8,.88)); content: ""; }
     .hero-project.member::after { background: linear-gradient(transparent, rgba(38,24,15,.86)); }
@@ -105,6 +107,8 @@
     .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 54px; }
     .project-card { position: relative; min-height: 620px; overflow: hidden; border-radius: var(--radius); color: #fff; box-shadow: var(--shadow); }
     .project-card img { position: absolute; inset: 0; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .project-card.member { background: linear-gradient(145deg, #ead7bd, #a67450); }
+    .project-card.member img { object-fit: contain; padding: 7%; }
     .project-card:hover img { transform: scale(1.035); }
     .project-card::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,7,.05), rgba(20,10,7,.82)); content: ""; }
     .project-content { position: absolute; inset: auto 0 0; z-index: 2; padding: 38px; }
@@ -125,9 +129,9 @@
     .stat strong { display: block; margin-bottom: 4px; font-size: 23px; }
     .stat span { color: var(--muted); font-size: 13px; }
 
-    .scene-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 46px; }
-    .scene { position: relative; min-height: 370px; overflow: hidden; border-radius: 20px; }
-    .scene img { height: 100%; object-fit: cover; }
+    .scene-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 46px; }
+    .scene { position: relative; aspect-ratio: 1.32 / 1; overflow: hidden; border-radius: 20px; }
+    .scene img { width: 100%; height: 100%; object-fit: cover; }
     .scene::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(28,15,9,.72)); content: ""; }
     .scene span { position: absolute; z-index: 2; left: 20px; bottom: 18px; color: #fff; font-weight: 850; }
 
@@ -262,8 +266,8 @@
       .stat-strip { grid-template-columns: 1fr 1fr; margin-top: 42px; }
       .stat { padding: 20px 16px; }
       .stat strong { font-size: 19px; }
-      .scene-grid { grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 32px; }
-      .scene { min-height: 145px; border-radius: 14px; }
+      .scene-grid { grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 32px; }
+      .scene { aspect-ratio: 1 / 1; border-radius: 14px; }
       .scene span { left: 14px; bottom: 12px; font-size: 14px; }
       .steps, .key-guide { grid-template-columns: 1fr 1fr; gap: 10px; }
       .step { padding: 20px 16px; }
@@ -322,7 +326,7 @@
       .collar-showcase { grid-template-columns: 70px minmax(0, 1fr); padding: 14px 12px; gap: 7px 11px; }
       .collar-showcase img { width: 70px; height: 70px; }
       .collar-showcase h2 { font-size: 19px; }
-      .scene { min-height: 132px; }
+      .scene { aspect-ratio: 1 / 1; }
       .qr { grid-template-columns: 78px 1fr; }
     }
 
@@ -371,7 +375,7 @@
             <div class="hero-project-copy"><small>AI PET DIGITAL LIFE</small><strong>数字生命<br>互动装置</strong><p>全息展示 · 语音互动 · 云端记忆</p></div>
           </a>
           <a class="hero-project member" href="#membership">
-            <img src="assets/images/member-hero.webp" alt="MyLoveIsBack 宠物会员体系" width="1600" height="900" decoding="async" fetchpriority="high">
+            <img src="assets/images/membership-cutout.webp" alt="MyLoveIsBack 宠物会员体系" width="1536" height="1024" decoding="async" fetchpriority="high">
             <div class="hero-project-label"><b>PROJECT 02</b><span>养宠服务</span></div>
             <div class="hero-project-copy"><small>PET MEMBERSHIP</small><strong>宠物会员<br>体系</strong><p>健康监测 · 在线问诊 · 就医保障</p></div>
           </a>
@@ -393,8 +397,8 @@
             <img src="assets/images/scene-home.webp" alt="数字生命互动装置居家陪伴场景" width="900" height="890" loading="lazy" decoding="async">
             <div class="project-content"><span class="project-number">01</span><h3>AI 宠物数字生命<br>互动装置</h3><p>从照片、声音与故事出发，构建会回应、会记忆、会继续成长的专属数字生命。</p><span class="text-link">查看产品详情 <span aria-hidden="true">→</span></span></div>
           </a>
-          <a class="project-card reveal" href="#membership">
-            <img src="assets/images/member-hero.webp" alt="MyLoveIsBack 宠物会员体系形象" width="1600" height="900" loading="lazy" decoding="async">
+          <a class="project-card member reveal" href="#membership">
+            <img src="assets/images/membership-cutout.webp" alt="MyLoveIsBack 宠物会员体系形象" width="1536" height="1024" loading="lazy" decoding="async">
             <div class="project-content"><span class="project-number">02</span><h3>MyLoveIsBack<br>宠物会员体系</h3><p>以一份年度计划整合健康监测、兽医问诊、就诊协助、消费折扣与保险保障。</p><span class="text-link">查看会员权益 <span aria-hidden="true">→</span></span></div>
           </a>
         </div>
@@ -460,7 +464,7 @@
           <div class="key"><b>三击</b><span>进入配网模式</span></div>
           <div class="key"><b>四击</b><span>恢复出厂设置</span></div>
         </div>
-        <div class="hero-actions reveal"><a class="button button-light" href="assets/docs/product-manual.pdf" target="_blank" rel="noreferrer">打开完整产品说明书</a><a class="button button-secondary" style="color:#fff;border-color:rgba(255,255,255,.22);background:transparent" href="assets/images/product-detail.png" target="_blank" rel="noreferrer">查看产品详情长图</a></div>
+        <div class="hero-actions reveal"><a class="button button-light" href="assets/docs/product-manual.pdf" target="_blank" rel="noreferrer">查看产品说明书</a><a class="button button-secondary" style="color:#fff;border-color:rgba(255,255,255,.22);background:transparent" href="assets/images/product-detail.png" target="_blank" rel="noreferrer">查看产品详情长图</a></div>
       </div>
     </section>
 
@@ -558,7 +562,7 @@
           <h2 style="font-size:38px">期待与你相遇</h2>
           <p style="color:rgba(255,255,255,.7)">扫描二维码进入体验，也欢迎品牌、渠道、技术与公益伙伴与我们联系。</p>
           <div class="qr"><img src="assets/images/qr-wechat.jpg" alt="MyLoveIsBack 小程序二维码" width="258" height="258" loading="lazy" decoding="async"><div><strong>扫码开启体验</strong><br><span style="color:rgba(255,255,255,.62);font-size:13px">进入 MyLoveIsBack 小程序</span></div></div>
-          <div class="contact-list">四川 · 成都 · 武侯<a href="tel:17828145547">178-2814-5547</a><a href="mailto:swy4997@gmail.com">swy4997@gmail.com</a></div>
+          <div class="contact-list">中国 · 四川 · 成都<a href="tel:19908098706">19908098706</a><a href="mailto:MYLOVEISBACK@163.com">MYLOVEISBACK@163.com</a></div>
         </aside>
       </div>
     </section>
