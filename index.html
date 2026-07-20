@@ -1,1294 +1,527 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MyLoveIsBack AI 宠物数字生命全息互动装置</title>
-    <meta
-      name="description"
-      content="MyLoveIsBack AI 宠物数字生命全息互动装置产品详情页，介绍品牌定位、产品功能、操作方式、技术体系与使用入口。"
-    />
-    <style>
-      :root {
-        --ink: #211a16;
-        --text: #3f3935;
-        --muted: #736962;
-        --paper: #f7f3ec;
-        --warm: #fbfaf7;
-        --brown: #5a2f1f;
-        --brown-dark: #351d15;
-        --wine: #b31f35;
-        --teal: #2b8f88;
-        --steel: #687985;
-        --line: #e2d8cc;
-        --white: #ffffff;
-        --shadow: 0 20px 54px rgba(37, 27, 21, 0.13);
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
-        line-height: 1.65;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      img {
-        display: block;
-        max-width: 100%;
-      }
-
-      .site-header {
-        position: fixed;
-        inset: 0 0 auto;
-        z-index: 20;
-        border-bottom: 1px solid rgba(90, 47, 31, 0.12);
-        background: rgba(251, 250, 247, 0.86);
-        backdrop-filter: blur(18px);
-      }
-
-      .nav {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: min(1180px, calc(100% - 40px));
-        height: 72px;
-        margin: 0 auto;
-        gap: 24px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-weight: 800;
-        letter-spacing: 0;
-      }
-
-      .brand-mark {
-        display: grid;
-        place-items: center;
-        width: 38px;
-        height: 38px;
-        border-radius: 8px;
-        color: #fff;
-        background: var(--brown);
-        box-shadow: 0 12px 24px rgba(90, 47, 31, 0.2);
-      }
-
-      .brand-mark svg {
-        width: 24px;
-        height: 24px;
-      }
-
-      .nav-links {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .nav-cta,
-      .primary-action,
-      .secondary-action {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 44px;
-        border-radius: 8px;
-        font-weight: 800;
-        white-space: nowrap;
-      }
-
-      .nav-cta,
-      .primary-action {
-        padding: 0 18px;
-        color: #fff;
-        background: var(--brown-dark);
-      }
-
-      .secondary-action {
-        padding: 0 18px;
-        border: 1px solid rgba(90, 47, 31, 0.22);
-        color: var(--brown-dark);
-        background: rgba(255, 255, 255, 0.78);
-      }
-
-      .hero {
-        position: relative;
-        min-height: 84vh;
-        display: grid;
-        align-items: center;
-        padding: 104px 0 26px;
-        overflow: hidden;
-        background:
-          linear-gradient(90deg, rgba(247, 243, 236, 0.98), rgba(247, 243, 236, 0.78) 48%, rgba(247, 243, 236, 0.46)),
-          var(--paper);
-      }
-
-      .hero-inner,
-      .section-inner {
-        width: min(1180px, calc(100% - 40px));
-        margin: 0 auto;
-      }
-
-      .hero-inner {
-        display: grid;
-        grid-template-columns: minmax(0, 0.85fr) minmax(430px, 1.05fr);
-        align-items: center;
-        gap: 42px;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        color: var(--wine);
-        font-size: 0.78rem;
-        font-weight: 850;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        width: 28px;
-        height: 2px;
-        background: currentColor;
-        content: "";
-      }
-
-      h1,
-      h2,
-      h3,
-      p {
-        margin: 0;
-      }
-
-      h1 {
-        margin-top: 18px;
-        font-size: clamp(2.9rem, 6.2vw, 5.7rem);
-        line-height: 0.98;
-        letter-spacing: 0;
-      }
-
-      .hero-name {
-        display: block;
-        color: var(--brown-dark);
-      }
-
-      .hero-subtitle {
-        display: block;
-        margin-top: 10px;
-        color: var(--wine);
-        font-size: clamp(1.42rem, 2.35vw, 2.18rem);
-        line-height: 1.14;
-      }
-
-      .hero-lede {
-        max-width: 590px;
-        margin-top: 24px;
-        color: var(--text);
-        font-size: 1.15rem;
-      }
-
-      .hero-quote {
-        margin-top: 20px;
-        padding-left: 18px;
-        border-left: 3px solid var(--teal);
-        color: var(--brown);
-        font-size: 1.02rem;
-        font-weight: 760;
-      }
-
-      .hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 32px;
-      }
-
-      .hero-visual {
-        position: relative;
-        min-height: 560px;
-        display: grid;
-        place-items: center;
-      }
-
-      .product-stage {
-        position: relative;
-        width: min(100%, 700px);
-        aspect-ratio: 1.18 / 1;
-        display: grid;
-        place-items: center;
-        overflow: hidden;
-        border-radius: 8px;
-        background:
-          linear-gradient(145deg, rgba(255, 255, 255, 0.98), rgba(235, 231, 225, 0.78)),
-          var(--white);
-        box-shadow: var(--shadow);
-      }
-
-      .product-stage img {
-        width: 108%;
-        height: 108%;
-        object-fit: contain;
-        mix-blend-mode: multiply;
-      }
-
-      .hero-badge {
-        position: absolute;
-        right: 6%;
-        bottom: 8%;
-        width: min(240px, 38vw);
-        padding: 16px;
-        border: 1px solid rgba(90, 47, 31, 0.14);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.92);
-        box-shadow: 0 18px 40px rgba(40, 28, 20, 0.12);
-      }
-
-      .hero-badge strong {
-        display: block;
-        color: var(--brown-dark);
-        font-size: 1rem;
-      }
-
-      .hero-badge span {
-        display: block;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 0.88rem;
-      }
-
-      .hero-stats {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1px;
-        margin-top: 30px;
-        overflow: hidden;
-        border: 1px solid rgba(90, 47, 31, 0.12);
-        border-radius: 8px;
-        background: var(--line);
-      }
-
-      .stat {
-        min-height: 108px;
-        padding: 18px;
-        background: rgba(255, 255, 255, 0.86);
-      }
-
-      .stat strong {
-        display: block;
-        color: var(--brown-dark);
-        font-size: 1.05rem;
-        line-height: 1.25;
-      }
-
-      .stat span {
-        display: block;
-        margin-top: 8px;
-        color: var(--muted);
-        font-size: 0.9rem;
-      }
-
-      section {
-        position: relative;
-      }
-
-      .intro-band {
-        padding: 24px 0 76px;
-        background: var(--paper);
-      }
-
-      .section-heading {
-        display: grid;
-        grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.7fr);
-        align-items: end;
-        gap: 54px;
-        margin-bottom: 34px;
-      }
-
-      h2 {
-        font-size: clamp(2rem, 3.5vw, 3rem);
-        line-height: 1.14;
-        letter-spacing: 0;
-      }
-
-      .section-heading p,
-      .plain-text {
-        color: var(--muted);
-      }
-
-      .value-grid,
-      .feature-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .value-card,
-      .feature-card,
-      .button-card,
-      .timeline-step,
-      .doc-card {
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--white);
-        box-shadow: 0 12px 30px rgba(39, 28, 20, 0.06);
-      }
-
-      .value-card {
-        min-height: 220px;
-        padding: 22px;
-      }
-
-      .value-index,
-      .feature-tag {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        height: 34px;
-        min-width: 34px;
-        padding: 0 10px;
-        border-radius: 8px;
-        color: #fff;
-        background: var(--brown);
-        font-size: 0.86rem;
-        font-weight: 850;
-      }
-
-      .value-card:nth-child(2) .value-index,
-      .feature-card:nth-child(2) .feature-tag,
-      .feature-card:nth-child(6) .feature-tag {
-        background: var(--teal);
-      }
-
-      .value-card:nth-child(3) .value-index,
-      .feature-card:nth-child(3) .feature-tag {
-        background: var(--steel);
-      }
-
-      .value-card:nth-child(4) .value-index,
-      .feature-card:nth-child(4) .feature-tag {
-        background: var(--wine);
-      }
-
-      .value-card h3,
-      .feature-card h3 {
-        margin-top: 24px;
-        font-size: 1.08rem;
-        line-height: 1.28;
-      }
-
-      .value-card p,
-      .feature-card p,
-      .button-card p,
-      .timeline-step p,
-      .doc-card p {
-        margin-top: 10px;
-        color: var(--muted);
-        font-size: 0.94rem;
-      }
-
-      .product-band {
-        padding: 78px 0;
-        background: var(--warm);
-      }
-
-      .product-layout {
-        display: grid;
-        grid-template-columns: minmax(360px, 1fr) minmax(0, 0.9fr);
-        align-items: center;
-        gap: 60px;
-      }
-
-      .product-photo {
-        position: relative;
-        display: grid;
-        place-items: center;
-        min-height: 570px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: #fff;
-        box-shadow: var(--shadow);
-      }
-
-      .product-photo img {
-        width: 112%;
-        height: 112%;
-        object-fit: contain;
-        mix-blend-mode: multiply;
-      }
-
-      .callout {
-        position: absolute;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        max-width: 210px;
-        color: var(--brown-dark);
-        font-size: 0.9rem;
-        font-weight: 800;
-      }
-
-      .callout::before {
-        flex: 0 0 auto;
-        width: 12px;
-        height: 12px;
-        border: 4px solid #fff;
-        border-radius: 50%;
-        background: var(--teal);
-        box-shadow: 0 0 0 1px rgba(43, 143, 136, 0.32), 0 10px 20px rgba(43, 143, 136, 0.22);
-        content: "";
-      }
-
-      .callout.top {
-        top: 10%;
-        left: 8%;
-      }
-
-      .callout.mid {
-        right: 7%;
-        top: 45%;
-      }
-
-      .callout.bottom {
-        bottom: 10%;
-        left: 9%;
-      }
-
-      .product-copy {
-        display: grid;
-        gap: 22px;
-      }
-
-      .feature-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .feature-card {
-        min-height: 198px;
-        padding: 22px;
-      }
-
-      .tech-band {
-        padding: 78px 0;
-        color: #fff;
-        background: var(--brown-dark);
-      }
-
-      .tech-band .section-heading p {
-        color: rgba(255, 255, 255, 0.72);
-      }
-
-      .tech-grid {
-        display: grid;
-        grid-template-columns: minmax(0, 0.86fr) minmax(360px, 1fr);
-        gap: 44px;
-        align-items: stretch;
-      }
-
-      .brochure-panel {
-        overflow: hidden;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .brochure-panel img {
-        width: 100%;
-        height: 100%;
-        min-height: 480px;
-        object-fit: cover;
-      }
-
-      .tech-list {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .tech-item {
-        min-height: 154px;
-        padding: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.16);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.06);
-      }
-
-      .tech-item span {
-        color: #f2c8c9;
-        font-size: 0.82rem;
-        font-weight: 850;
-        letter-spacing: 0.06em;
-      }
-
-      .tech-item h3 {
-        margin-top: 18px;
-        font-size: 1.1rem;
-      }
-
-      .tech-item p {
-        margin-top: 8px;
-        color: rgba(255, 255, 255, 0.7);
-        font-size: 0.94rem;
-      }
-
-      .manual-band {
-        padding: 78px 0;
-        background: #fff;
-      }
-
-      .manual-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 0.78fr) minmax(360px, 1fr);
-        gap: 44px;
-        align-items: start;
-      }
-
-      .steps {
-        display: grid;
-        gap: 1px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--line);
-      }
-
-      .timeline-step {
-        display: grid;
-        grid-template-columns: 76px minmax(0, 1fr);
-        gap: 18px;
-        align-items: start;
-        min-height: 116px;
-        padding: 20px;
-        border: 0;
-        border-radius: 0;
-        box-shadow: none;
-      }
-
-      .step-index {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 54px;
-        height: 54px;
-        border-radius: 8px;
-        color: #fff;
-        background: var(--wine);
-        font-weight: 850;
-      }
-
-      .timeline-step h3 {
-        font-size: 1.04rem;
-      }
-
-      .button-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .button-card {
-        min-height: 132px;
-        padding: 20px;
-      }
-
-      .button-card strong {
-        display: block;
-        color: var(--brown-dark);
-        font-size: 1.02rem;
-      }
-
-      .story-band {
-        padding: 76px 0;
-        background: var(--paper);
-      }
-
-      .story-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(360px, 1fr);
-        gap: 50px;
-        align-items: center;
-      }
-
-      .story-copy {
-        display: grid;
-        gap: 18px;
-      }
-
-      .milestones {
-        display: grid;
-        gap: 1px;
-        overflow: hidden;
-        border: 1px solid var(--line);
-        border-radius: 8px;
-        background: var(--line);
-      }
-
-      .milestone {
-        display: grid;
-        grid-template-columns: 120px minmax(0, 1fr);
-        gap: 18px;
-        padding: 20px;
-        background: #fff;
-      }
-
-      .milestone strong {
-        color: var(--wine);
-        font-size: 1.05rem;
-      }
-
-      .milestone p {
-        color: var(--muted);
-      }
-
-      .sample-band {
-        padding: 78px 0;
-        background: #fff;
-      }
-
-      .sample-layout {
-        display: grid;
-        grid-template-columns: minmax(360px, 1fr) minmax(0, 0.8fr);
-        gap: 44px;
-        align-items: center;
-      }
-
-      .sample-frame {
-        position: relative;
-        overflow: hidden;
-        border-radius: 8px;
-        min-height: 430px;
-        border: 1px solid var(--line);
-        background: var(--brown);
-        box-shadow: var(--shadow);
-      }
-
-      .sample-frame img {
-        width: 100%;
-        height: 100%;
-        min-height: 430px;
-        object-fit: cover;
-        object-position: right center;
-        opacity: 0.86;
-      }
-
-      .play-chip {
-        position: absolute;
-        left: 22px;
-        bottom: 22px;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        min-height: 44px;
-        padding: 0 16px;
-        border-radius: 8px;
-        color: #fff;
-        background: rgba(53, 29, 21, 0.86);
-        font-weight: 800;
-      }
-
-      .play-chip::before {
-        width: 0;
-        height: 0;
-        border-top: 8px solid transparent;
-        border-bottom: 8px solid transparent;
-        border-left: 12px solid #fff;
-        content: "";
-      }
-
-      .docs-band {
-        padding: 76px 0 86px;
-        color: #fff;
-        background:
-          linear-gradient(120deg, rgba(48, 33, 25, 0.98), rgba(93, 51, 33, 0.9)),
-          var(--brown-dark);
-      }
-
-      .docs-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 0.95fr) minmax(300px, 0.48fr);
-        gap: 44px;
-        align-items: center;
-      }
-
-      .docs-copy p {
-        margin-top: 16px;
-        max-width: 700px;
-        color: rgba(255, 255, 255, 0.74);
-      }
-
-      .doc-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 30px;
-      }
-
-      .docs-band .secondary-action {
-        color: #fff;
-        border-color: rgba(255, 255, 255, 0.28);
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .docs-band .primary-action {
-        color: var(--brown-dark);
-        background: #fff;
-      }
-
-      .qr-panel {
-        justify-self: end;
-        width: min(100%, 300px);
-        padding: 22px;
-        border: 1px solid rgba(255, 255, 255, 0.18);
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.08);
-      }
-
-      .qr-panel img {
-        width: 100%;
-        border-radius: 8px;
-        background: #fff;
-      }
-
-      .qr-panel strong {
-        display: block;
-        margin-top: 16px;
-        color: #fff;
-      }
-
-      .qr-panel span {
-        display: block;
-        margin-top: 6px;
-        color: rgba(255, 255, 255, 0.68);
-        font-size: 0.9rem;
-      }
-
-      footer {
-        padding: 26px 0;
-        color: var(--muted);
-        background: var(--paper);
-        font-size: 0.9rem;
-      }
-
-      .footer-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        width: min(1180px, calc(100% - 40px));
-        margin: 0 auto;
-        gap: 18px;
-      }
-
-      @media (max-width: 1020px) {
-        .nav-links {
-          display: none;
-        }
-
-        .hero {
-          min-height: auto;
-          padding-top: 104px;
-        }
-
-        .hero-inner,
-        .product-layout,
-        .tech-grid,
-        .manual-layout,
-        .story-layout,
-        .sample-layout,
-        .docs-layout {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-visual {
-          min-height: auto;
-        }
-
-        .product-stage {
-          width: min(100%, 620px);
-          margin: 0 auto;
-        }
-
-        .value-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .brochure-panel img {
-          min-height: 380px;
-        }
-
-        .qr-panel {
-          justify-self: start;
-        }
-      }
-
-      @media (max-width: 720px) {
-        .nav {
-          width: min(100% - 28px, 1180px);
-          height: 66px;
-        }
-
-        .brand span:last-child {
-          max-width: 180px;
-          overflow: hidden;
-          text-overflow: ellipsis;
-          white-space: nowrap;
-        }
-
-        .nav-cta {
-          display: none;
-        }
-
-        .hero-inner,
-        .section-inner,
-        .footer-inner {
-          width: min(100% - 28px, 1180px);
-        }
-
-        .hero {
-          padding-top: 92px;
-          padding-bottom: 0;
-        }
-
-        .hero-inner {
-          gap: 24px;
-        }
-
-        .hero-lede {
-          font-size: 1rem;
-        }
-
-        .hero-actions {
-          flex-direction: column;
-          align-items: stretch;
-        }
-
-        .hero-stats,
-        .value-grid,
-        .feature-grid,
-        .tech-list,
-        .button-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .product-stage {
-          width: 112%;
-          margin-left: -6%;
-        }
-
-        .product-stage img {
-          width: 118%;
-          height: 118%;
-        }
-
-        .hero-badge {
-          display: none;
-        }
-
-        .intro-band {
-          padding-top: 24px;
-        }
-
-        .product-band,
-        .tech-band,
-        .manual-band,
-        .story-band,
-        .sample-band,
-        .docs-band {
-          padding: 54px 0;
-        }
-
-        .section-heading {
-          grid-template-columns: 1fr;
-          gap: 18px;
-          margin-bottom: 24px;
-        }
-
-        .product-photo {
-          min-height: 380px;
-        }
-
-        .callout {
-          display: none;
-        }
-
-        .timeline-step {
-          grid-template-columns: 1fr;
-        }
-
-        .milestone {
-          grid-template-columns: 1fr;
-        }
-
-        .brochure-panel img,
-        .sample-frame,
-        .sample-frame img {
-          min-height: 310px;
-        }
-
-        .footer-inner {
-          align-items: flex-start;
-          flex-direction: column;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="site-header">
-      <nav class="nav" aria-label="主导航">
-        <a class="brand" href="#top" aria-label="MyLoveIsBack 首页">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M14 37V14.5C14 11.5 16.4 9 19.5 9H23C28.8 9 33.5 13.7 33.5 19.5V20.5H35C39.4 20.5 43 24.1 43 28.5C43 33.2 39.2 37 34.5 37H14Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round" />
-              <path d="M21 18.5C24.8 19.6 27.1 22.1 28 26C24.8 27.2 22.5 29.7 21 33.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span>MyLoveIsBack</span>
-        </a>
-        <div class="nav-links">
-          <a href="#ecosystem">核心产品</a>
-          <a href="#functions">产品功能</a>
-          <a href="#manual">操作说明</a>
-          <a href="#brand">品牌实力</a>
-        </div>
-        <a class="nav-cta" href="#start">扫码绑定</a>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="MyLoveIsBack 以 AI 宠物数字生命互动装置与宠物会员体系，让陪伴被看见、被保存，也让日常养宠更安心。">
+  <meta name="theme-color" content="#2b1710">
+  <title>MyLoveIsBack｜让爱拥有另一种陪伴方式</title>
+  <style>
+    :root {
+      --ink: #281c17;
+      --muted: #73665e;
+      --paper: #f7f3ec;
+      --card: #fffdf9;
+      --brown: #5b321f;
+      --brown-deep: #2b1710;
+      --gold: #c69a68;
+      --red: #a82b39;
+      --sage: #406f66;
+      --line: rgba(69, 45, 32, .14);
+      --shadow: 0 22px 70px rgba(66, 43, 30, .12);
+      --radius: 28px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid rgba(168, 43, 57, .35); outline-offset: 3px; }
+
+    .container { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .section { padding: 112px 0; }
+    .section-soft { background: #eee7dc; }
+    .section-dark { color: #fff; background: var(--brown-deep); }
+    .kicker { margin: 0 0 14px; color: var(--red); font-size: 13px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .section-dark .kicker { color: #e1b786; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 24px; font-size: clamp(48px, 7.4vw, 100px); line-height: .94; letter-spacing: -.06em; }
+    h2 { margin-bottom: 20px; font-size: clamp(36px, 5vw, 66px); line-height: 1.02; letter-spacing: -.045em; }
+    h3 { margin-bottom: 10px; font-size: 22px; line-height: 1.25; }
+    .lead { max-width: 720px; color: var(--muted); font-size: clamp(17px, 2vw, 21px); }
+    .section-dark .lead { color: rgba(255,255,255,.68); }
+
+    .site-header {
+      position: fixed; inset: 0 0 auto; z-index: 50;
+      border-bottom: 1px solid rgba(69, 45, 32, .1);
+      background: rgba(247, 243, 236, .88);
+      backdrop-filter: blur(18px);
+    }
+    .nav { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; letter-spacing: -.02em; }
+    .brand img { width: 43px; height: 43px; border-radius: 50%; object-fit: cover; }
+    .brand span small { display: block; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 28px; color: #5e5149; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover { color: var(--red); }
+    .nav-cta, .button {
+      min-height: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 0 21px; border: 1px solid transparent; border-radius: 999px;
+      font-weight: 820; transition: transform .2s, background .2s, border-color .2s;
+    }
+    .nav-cta, .button-primary { color: #fff; background: var(--brown-deep); }
+    .button-secondary { color: var(--brown-deep); border-color: var(--line); background: rgba(255,255,255,.7); }
+    .button-light { color: var(--brown-deep); background: #fff; }
+    .button:hover, .nav-cta:hover { transform: translateY(-2px); }
+    .menu-button { display: none; width: 44px; height: 44px; border: 0; border-radius: 50%; color: #fff; background: var(--brown-deep); font-size: 20px; }
+
+    .hero { position: relative; min-height: 100svh; display: grid; align-items: center; overflow: hidden; padding: 120px 0 56px; }
+    .hero::before { position: absolute; inset: 0; z-index: -2; background: radial-gradient(circle at 72% 22%, #f1dabe 0, transparent 35%), linear-gradient(135deg, #fbf8f2, #eee5d9); content: ""; }
+    .hero-grid { display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 60px; }
+    .hero-copy { position: relative; z-index: 2; }
+    .hero h1 span { display: block; color: var(--red); }
+    .hero-copy .lead { max-width: 600px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-note { margin-top: 22px; color: var(--brown); font-size: 14px; font-weight: 760; }
+    .hero-visual { min-height: 650px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .hero-project {
+      position: relative; min-width: 0; overflow: hidden; border-radius: 30px;
+      color: #fff; background: #fff; box-shadow: var(--shadow);
+    }
+    .hero-project img { position: absolute; inset: 0; height: 100%; object-fit: cover; transition: transform .55s ease; }
+    .hero-project:hover img { transform: scale(1.035); }
+    .hero-project::after { position: absolute; inset: 35% 0 0; background: linear-gradient(transparent, rgba(27,13,8,.88)); content: ""; }
+    .hero-project.member::after { background: linear-gradient(transparent, rgba(38,24,15,.86)); }
+    .hero-project-label { position: absolute; z-index: 2; inset: 20px 20px auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .hero-project-label b { display: inline-flex; padding: 7px 11px; border-radius: 999px; color: var(--brown-deep); background: rgba(255,255,255,.9); font-size: 11px; letter-spacing: .08em; }
+    .hero-project-label span { color: rgba(255,255,255,.9); font-size: 12px; font-weight: 800; }
+    .hero-project-copy { position: absolute; z-index: 2; inset: auto 24px 26px; }
+    .hero-project-copy small { display: block; margin-bottom: 8px; color: #e7c295; font-size: 12px; font-weight: 850; letter-spacing: .08em; }
+    .hero-project-copy strong { display: block; margin-bottom: 8px; font-size: clamp(22px, 2.5vw, 34px); line-height: 1.08; letter-spacing: -.035em; }
+    .hero-project-copy p { margin: 0; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.55; }
+
+    .manifesto { display: grid; grid-template-columns: 1.2fr .8fr; align-items: end; gap: 70px; }
+    .manifesto-quote { margin: 0; padding-left: 24px; border-left: 3px solid var(--red); color: var(--brown); font-size: clamp(19px, 2.3vw, 27px); font-weight: 750; }
+    .project-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 54px; }
+    .project-card { position: relative; min-height: 620px; overflow: hidden; border-radius: var(--radius); color: #fff; box-shadow: var(--shadow); }
+    .project-card img { position: absolute; inset: 0; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .project-card:hover img { transform: scale(1.035); }
+    .project-card::after { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,10,7,.05), rgba(20,10,7,.82)); content: ""; }
+    .project-content { position: absolute; inset: auto 0 0; z-index: 2; padding: 38px; }
+    .project-number { display: inline-grid; place-items: center; width: 42px; height: 42px; margin-bottom: 20px; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; font-weight: 850; }
+    .project-content h3 { font-size: clamp(30px, 4vw, 48px); letter-spacing: -.04em; }
+    .project-content p { max-width: 520px; color: rgba(255,255,255,.76); }
+    .text-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 18px; font-weight: 850; }
+
+    .product-intro { display: grid; grid-template-columns: .88fr 1.12fr; align-items: center; gap: 70px; }
+    .product-shot { position: relative; overflow: hidden; border-radius: var(--radius); background: #fff; box-shadow: var(--shadow); }
+    .product-shot img { aspect-ratio: 1 / 1; object-fit: cover; }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 42px; }
+    .feature { padding-top: 18px; border-top: 1px solid var(--line); }
+    .feature b { display: block; margin-bottom: 6px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); font-size: 14px; }
+    .stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; margin-top: 70px; overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--line); }
+    .stat { padding: 28px 22px; background: var(--card); }
+    .stat strong { display: block; margin-bottom: 4px; font-size: 23px; }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .scene-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 46px; }
+    .scene { position: relative; min-height: 370px; overflow: hidden; border-radius: 20px; }
+    .scene img { height: 100%; object-fit: cover; }
+    .scene::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgba(28,15,9,.72)); content: ""; }
+    .scene span { position: absolute; z-index: 2; left: 20px; bottom: 18px; color: #fff; font-weight: 850; }
+
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 50px; }
+    .step { position: relative; padding: 28px 24px; border: 1px solid rgba(255,255,255,.13); border-radius: 22px; background: rgba(255,255,255,.045); }
+    .step em { display: block; margin-bottom: 28px; color: #e1b786; font-size: 13px; font-style: normal; font-weight: 850; }
+    .step p { margin: 0; color: rgba(255,255,255,.62); font-size: 14px; }
+    .key-guide { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 20px; }
+    .key { padding: 18px; border-radius: 18px; color: var(--ink); background: #fff; }
+    .key b { display: block; color: var(--red); }
+    .key span { color: var(--muted); font-size: 13px; }
+
+    .member-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; gap: 70px; }
+    .member-image { position: relative; min-height: 590px; overflow: hidden; border-radius: var(--radius); }
+    .member-image img { height: 100%; object-fit: cover; }
+    .member-price { display: flex; align-items: baseline; gap: 8px; margin: 28px 0 12px; }
+    .member-price strong { color: var(--red); font-size: clamp(58px, 7vw, 88px); line-height: 1; letter-spacing: -.06em; }
+    .member-price span { font-size: 18px; font-weight: 800; }
+    .value-note { display: inline-flex; padding: 8px 13px; border-radius: 999px; color: var(--sage); background: rgba(64,111,102,.1); font-size: 13px; font-weight: 800; }
+    .member-points { display: grid; gap: 14px; margin-top: 32px; }
+    .member-point { display: grid; grid-template-columns: 38px 1fr; gap: 14px; align-items: start; }
+    .member-point i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #fff; background: var(--sage); font-style: normal; font-size: 13px; font-weight: 850; }
+    .member-point p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 52px; }
+    .benefit-card { min-height: 230px; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--card); }
+    .benefit-card .tag { display: inline-flex; margin-bottom: 28px; padding: 6px 10px; border-radius: 999px; color: var(--red); background: rgba(168,43,57,.08); font-size: 12px; font-weight: 850; }
+    .benefit-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .benefit-card.featured { color: #fff; border-color: transparent; background: var(--brown); }
+    .benefit-card.featured p { color: rgba(255,255,255,.68); }
+    .benefit-card.featured .tag { color: var(--brown-deep); background: #e4bd91; }
+    .collar-showcase { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 60px; margin-top: 72px; padding: 36px; border-radius: var(--radius); background: #e9e3da; }
+    .collar-showcase img { aspect-ratio: 1 / 1; border-radius: 20px; object-fit: cover; }
+
+    .brand-section { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .brand-vision-panel { min-height: 560px; display: flex; flex-direction: column; justify-content: space-between; padding: 42px; border-radius: var(--radius); color: #fff; background: var(--brown-deep); box-shadow: var(--shadow); }
+    .brand-vision-panel blockquote { margin: 0; max-width: 470px; color: #fff; font-size: clamp(27px, 3.4vw, 44px); font-weight: 820; line-height: 1.18; letter-spacing: -.035em; }
+    .brand-vision-panel blockquote span { display: block; margin-top: 18px; color: #e1b786; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+    .capability-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; overflow: hidden; margin-top: 50px; border: 1px solid rgba(255,255,255,.14); border-radius: 18px; background: rgba(255,255,255,.14); }
+    .capability { min-height: 118px; padding: 20px; background: rgba(255,255,255,.055); }
+    .capability b { display: block; margin-bottom: 6px; color: #fff; }
+    .capability span { color: rgba(255,255,255,.58); font-size: 13px; }
+    .timeline { display: grid; gap: 18px; margin-top: 34px; }
+    .timeline-item { display: grid; grid-template-columns: 108px 1fr; gap: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+    .timeline-item b { color: var(--red); }
+    .timeline-item p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .faq-list { max-width: 900px; margin: 46px auto 0; border-top: 1px solid rgba(255,255,255,.14); }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,.14); }
+    .faq-question { width: 100%; display: flex; justify-content: space-between; gap: 22px; padding: 24px 0; border: 0; color: #fff; background: transparent; text-align: left; font-weight: 800; cursor: pointer; }
+    .faq-question span:last-child { color: #e1b786; font-size: 22px; transition: transform .2s; }
+    .faq-answer { max-height: 0; overflow: hidden; color: rgba(255,255,255,.63); transition: max-height .3s ease; }
+    .faq-answer p { padding: 0 44px 24px 0; }
+    .faq-item.open .faq-answer { max-height: 220px; }
+    .faq-item.open .faq-question span:last-child { transform: rotate(45deg); }
+
+    .resources { display: grid; grid-template-columns: 1.15fr .85fr; gap: 60px; align-items: center; }
+    .resource-links { display: grid; gap: 10px; margin-top: 32px; }
+    .resource-link { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 20px 22px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.65); font-weight: 800; }
+    .resource-link small { color: var(--muted); font-weight: 600; }
+    .contact-card { padding: 30px; border-radius: var(--radius); color: #fff; background: var(--brown); }
+    .qr { display: grid; grid-template-columns: 122px 1fr; gap: 20px; align-items: center; margin-top: 28px; }
+    .qr img { border-radius: 12px; background: #fff; }
+    .contact-list { margin-top: 26px; color: rgba(255,255,255,.78); font-size: 14px; }
+    .contact-list a { display: block; margin-top: 5px; color: #fff; font-weight: 800; }
+
+    footer { padding: 36px 0; color: rgba(255,255,255,.58); background: #170c08; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 30px; }
+
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 980px) {
+      .nav-links, .nav-cta { display: none; }
+      .menu-button { display: grid; place-items: center; }
+      .nav-links.open { position: fixed; inset: 76px 0 auto; display: grid; gap: 0; padding: 20px; background: var(--paper); box-shadow: 0 20px 40px rgba(0,0,0,.1); }
+      .nav-links.open a { padding: 15px 0; border-bottom: 1px solid var(--line); }
+      .hero-grid, .manifesto, .product-intro, .member-hero, .brand-section, .resources { grid-template-columns: 1fr; }
+      .hero-copy { padding-top: 30px; }
+      .hero-visual { min-height: 600px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .project-card { min-height: 560px; }
+      .scene-grid { grid-template-columns: 1fr 1fr; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .key-guide { grid-template-columns: 1fr 1fr; }
+      .benefit-grid { grid-template-columns: 1fr 1fr; }
+      .collar-showcase { grid-template-columns: 1fr; }
+      .brand-vision-panel { order: -1; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: min(100% - 28px, 1180px); }
+      .section { padding: 78px 0; }
+      .brand span small { display: none; }
+      h1 { font-size: 52px; }
+      .hero { padding-top: 100px; }
+      .hero-grid { gap: 36px; }
+      .hero-visual { min-height: 680px; grid-template-columns: 1fr; }
+      .hero-project { min-height: 330px; }
+      .hero-project-copy { inset: auto 20px 20px; }
+      .project-card { min-height: 500px; }
+      .project-content { padding: 26px; }
+      .feature-list, .benefit-grid, .scene-grid, .stat-strip, .steps, .key-guide { grid-template-columns: 1fr; }
+      .scene { min-height: 330px; }
+      .stat-strip { gap: 1px; }
+      .member-image { min-height: 420px; }
+      .collar-showcase { padding: 18px; }
+      .timeline-item { grid-template-columns: 78px 1fr; }
+      .brand-vision-panel { min-height: 520px; padding: 28px; }
+      .capability-grid { grid-template-columns: 1fr; }
+      .qr { grid-template-columns: 96px 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="nav container">
+      <a class="brand" href="#top" aria-label="MyLoveIsBack 首页">
+        <img src="assets/images/logo.png" alt="">
+        <span>MyLoveIsBack<small>Love stays forever</small></span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="主导航">
+        <a href="#projects">两大项目</a>
+        <a href="#device">数字生命装置</a>
+        <a href="#membership">会员体系</a>
+        <a href="#about">关于我们</a>
+        <a href="#resources">资料与联系</a>
       </nav>
-    </header>
+      <a class="nav-cta" href="#resources">开启体验</a>
+      <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="打开导航">☰</button>
+    </div>
+  </header>
 
-    <main id="top">
-      <section class="hero" aria-label="产品概览">
-        <div class="hero-inner">
-          <div>
-            <span class="eyebrow">AI Pet Digital Life</span>
-            <h1>
-              <span class="hero-name">MyLoveIsBack</span>
-              <span class="hero-subtitle">AI 宠物数字生命全息互动装置</span>
-            </h1>
-            <p class="hero-lede">
-              通过宠物照片、声音、故事与回忆，为每一位毛孩子构建专属数字生命。当你呼唤它的名字，它会回应你；当你分享生活，它会继续陪伴你。
-            </p>
-            <p class="hero-quote">Your Pet. Forever Alive. 让爱拥有另一种陪伴方式。</p>
-            <div class="hero-actions">
-              <a class="primary-action" href="#functions">查看产品功能</a>
-              <a class="secondary-action" href="#manual">了解使用方式</a>
-            </div>
-            <div class="hero-stats" aria-label="核心能力">
-              <div class="stat">
-                <strong>1:1 全息还原</strong>
-                <span>把数字生命带回真实空间</span>
-              </div>
-              <div class="stat">
-                <strong>智能语音互动</strong>
-                <span>交流、陪伴和自然回应</span>
-              </div>
-              <div class="stat">
-                <strong>云端永久储存</strong>
-                <span>珍贵记忆安全保存</span>
-              </div>
-              <div class="stat">
-                <strong>长期成长记忆</strong>
-                <span>记录对话并持续学习</span>
-              </div>
-            </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid container">
+        <div class="hero-copy reveal">
+          <p class="kicker">AI PET DIGITAL LIFE</p>
+          <h1 id="hero-title">让爱拥有<span>另一种陪伴方式</span></h1>
+          <p class="lead">我们以 AI 宠物数字生命互动装置，延续珍贵记忆；也以覆盖健康、医疗与消费的会员体系，守护每一天的真实陪伴。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#projects">探索两大项目 <span aria-hidden="true">↓</span></a>
+            <a class="button button-secondary" href="assets/docs/company-profile.pdf" target="_blank" rel="noreferrer">查看公司介绍</a>
           </div>
-          <div class="hero-visual">
-            <div class="product-stage">
-              <img src="assets/product-hero.jpg" alt="MyLoveIsBack AI 宠物数字生命全息互动装置" />
-            </div>
-            <div class="hero-badge">
-              <strong>不是替代，是新的相遇</strong>
-              <span>那些名字、故事、笑声与回忆，都将被温柔珍藏。</span>
-            </div>
-          </div>
+          <p class="hero-note">My Love Is Back · Your Pet. Forever Alive.</p>
         </div>
-      </section>
-
-      <section class="intro-band" id="ecosystem">
-        <div class="section-inner">
-          <div class="section-heading">
-            <h2>围绕宠物数字生命构建的核心产品体系</h2>
-            <p>
-              MyLoveIsBack 专注于数字生命与情感科技，让每一份珍贵的陪伴都能够被记录、被保存、被延续。
-            </p>
-          </div>
-          <div class="value-grid">
-            <article class="value-card">
-              <span class="value-index">01</span>
-              <h3>AI 宠物数字生命</h3>
-              <p>根据用户提供的照片、视频、声音与故事，重建专属于自己的数字宠物。</p>
-            </article>
-            <article class="value-card">
-              <span class="value-index">02</span>
-              <h3>智能语音互动</h3>
-              <p>像和它聊天一样自然交流，分享日常、得到回应，让陪伴重新发生。</p>
-            </article>
-            <article class="value-card">
-              <span class="value-index">03</span>
-              <h3>1:1 全息互动装置</h3>
-              <p>高精度定制宠物形象，将数字生命带回现实空间，让记忆看得见。</p>
-            </article>
-            <article class="value-card">
-              <span class="value-index">04</span>
-              <h3>AI 宠物管家</h3>
-              <p>天气提醒、生活陪伴、智能音箱与个性化互动，形成长期陪伴入口。</p>
-            </article>
-          </div>
+        <div class="hero-visual reveal" aria-label="MyLoveIsBack 两大核心项目">
+          <a class="hero-project device" href="#device">
+            <img src="assets/images/product-hero.jpg" alt="AI 宠物数字生命互动装置">
+            <div class="hero-project-label"><b>PROJECT 01</b><span>情感科技</span></div>
+            <div class="hero-project-copy"><small>AI PET DIGITAL LIFE</small><strong>数字生命<br>互动装置</strong><p>全息展示 · 语音互动 · 云端记忆</p></div>
+          </a>
+          <a class="hero-project member" href="#membership">
+            <img src="assets/images/member-hero.png" alt="MyLoveIsBack 宠物会员体系">
+            <div class="hero-project-label"><b>PROJECT 02</b><span>养宠服务</span></div>
+            <div class="hero-project-copy"><small>PET MEMBERSHIP</small><strong>宠物会员<br>体系</strong><p>健康监测 · 在线问诊 · 就医保障</p></div>
+          </a>
         </div>
-      </section>
-
-      <section class="product-band" id="functions">
-        <div class="section-inner product-layout">
-          <div class="product-photo" aria-label="产品结构展示">
-            <img src="assets/product-hero.jpg" alt="MyLoveIsBack 装置正面产品图" />
-            <span class="callout top">透明全息展示舱</span>
-            <span class="callout mid">一键语音交互按键</span>
-            <span class="callout bottom">专业级声学系统</span>
-          </div>
-          <div class="product-copy">
-            <span class="eyebrow">Product Functions</span>
-            <h2>数字永生宠物，不止于纪念，是会成长的爱。</h2>
-            <p class="plain-text">
-              它不只是一个音响，而是一份会继续成长的陪伴。科技无法改变生命的长度，但可以延续陪伴的温度。
-            </p>
-            <div class="feature-grid">
-              <article class="feature-card">
-                <span class="feature-tag">Memory</span>
-                <h3>专属数字生命</h3>
-                <p>上传宠物照片与成长故事，构建专属于它的数字形象。</p>
-              </article>
-              <article class="feature-card">
-                <span class="feature-tag">Voice</span>
-                <h3>智能语音对话</h3>
-                <p>呼唤名字、分享生活，获得自然回应和陪伴。</p>
-              </article>
-              <article class="feature-card">
-                <span class="feature-tag">Cloud</span>
-                <h3>云端永久储存</h3>
-                <p>珍贵记忆安全保存，让陪伴以另一种形式延续。</p>
-              </article>
-              <article class="feature-card">
-                <span class="feature-tag">Holo</span>
-                <h3>1:1 全息 3D 形象</h3>
-                <p>高精度定制宠物形象，让记忆看得见、也更接近真实空间。</p>
-              </article>
-              <article class="feature-card">
-                <span class="feature-tag">Sound</span>
-                <h3>专业级音质体验</h3>
-                <p>高品质声学系统，让每一次回应更真实、更温暖。</p>
-              </article>
-              <article class="feature-card">
-                <span class="feature-tag">Grow</span>
-                <h3>长期成长记忆</h3>
-                <p>记录你们的每一次对话，不断学习并丰富专属回忆。</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="tech-band">
-        <div class="section-inner">
-          <div class="section-heading">
-            <h2>温暖体验背后的硬核科技</h2>
-            <p>
-              品牌技术体系覆盖 AI 数字神经、全息显示、数字生命引擎与高品质音响系统，目标不是简单相似，而是真正理解陪伴关系。
-            </p>
-          </div>
-          <div class="tech-grid">
-            <div class="brochure-panel">
-              <img src="assets/brand-brochure.jpg" alt="MyLoveIsBack 品牌与产品三折页资料" loading="lazy" />
-            </div>
-            <div class="tech-list">
-              <article class="tech-item">
-                <span>AI DIGITAL NERVE</span>
-                <h3>AI 数字神经技术</h3>
-                <p>学习宠物表情、动作与习惯，为数字生命保留独特性格线索。</p>
-              </article>
-              <article class="tech-item">
-                <span>HOLOGRAPHIC DISPLAY</span>
-                <h3>全息显示技术</h3>
-                <p>270° 全息展示效果，让宠物形象在装置中立体呈现。</p>
-              </article>
-              <article class="tech-item">
-                <span>DIGITAL LIFE ENGINE</span>
-                <h3>数字生命引擎</h3>
-                <p>支持智能互动、云端记忆与行为成长，持续累积专属陪伴。</p>
-              </article>
-              <article class="tech-item">
-                <span>ACOUSTIC SYSTEM</span>
-                <h3>高品质音响系统</h3>
-                <p>专业声学设计营造沉浸式听觉体验，让回应更有温度。</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="manual-band" id="manual">
-        <div class="section-inner">
-          <div class="section-heading">
-            <h2>从开机到互动，五步完成体验</h2>
-            <p>使用流程来自产品说明书，适合放在详情页中帮助用户快速理解绑定、联网与语音互动方式。</p>
-          </div>
-          <div class="manual-layout">
-            <div class="steps">
-              <article class="timeline-step">
-                <span class="step-index">01</span>
-                <div>
-                  <h3>长按电源键开机</h3>
-                  <p>听到提示音后，设备进入启动状态。</p>
-                </div>
-              </article>
-              <article class="timeline-step">
-                <span class="step-index">02</span>
-                <div>
-                  <h3>扫描二维码绑定设备</h3>
-                  <p>进入小程序，绑定设备并填写信息。</p>
-                </div>
-              </article>
-              <article class="timeline-step">
-                <span class="step-index">03</span>
-                <div>
-                  <h3>呼唤“过来过来”</h3>
-                  <p>听到联网成功提示后，即可开始互动体验。</p>
-                </div>
-              </article>
-              <article class="timeline-step">
-                <span class="step-index">04</span>
-                <div>
-                  <h3>连接设备蓝牙</h3>
-                  <p>在蓝牙列表中连接 MLIB，获得完整声音体验。</p>
-                </div>
-              </article>
-              <article class="timeline-step">
-                <span class="step-index">05</span>
-                <div>
-                  <h3>单击返回待机</h3>
-                  <p>按一下设备按键，返回待机状态。</p>
-                </div>
-              </article>
-            </div>
-            <div class="button-grid" aria-label="按键说明">
-              <article class="button-card">
-                <strong>长按</strong>
-                <p>开机 / 关机</p>
-              </article>
-              <article class="button-card">
-                <strong>单击</strong>
-                <p>对话过程中打断当前对话</p>
-              </article>
-              <article class="button-card">
-                <strong>双击</strong>
-                <p>断开蓝牙连接</p>
-              </article>
-              <article class="button-card">
-                <strong>三击</strong>
-                <p>进入配网模式</p>
-              </article>
-              <article class="button-card">
-                <strong>四击</strong>
-                <p>恢复出厂设置</p>
-              </article>
-              <article class="button-card">
-                <strong>语音入口</strong>
-                <p>联网成功后呼唤“过来过来”</p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="story-band" id="brand">
-        <div class="section-inner story-layout">
-          <div class="story-copy">
-            <span class="eyebrow">About MyLoveIsBack</span>
-            <h2>全球领先的 AI 宠物数字生命品牌</h2>
-            <p class="plain-text">
-              四川熹伴温度科技有限公司是一家专注于数字生命与情感科技的创新品牌。我们相信，科技不仅能提高效率，更能承载情感。
-            </p>
-            <p class="plain-text">
-              通过 AI 数字生命技术、智能交互系统与数字记忆存储能力，MyLoveIsBack 致力于让每一位宠物主人，都能以全新的方式延续与毛孩子之间的陪伴与回忆。
-            </p>
-          </div>
-          <div class="milestones">
-            <div class="milestone">
-              <strong>2021</strong>
-              <p>研发启动，获得专利证书，同步开发第一代数字化音响系统。</p>
-            </div>
-            <div class="milestone">
-              <strong>2022</strong>
-              <p>产品正式上线，一年获得 8000w 流量，产品销售额突破 300 万元。</p>
-            </div>
-            <div class="milestone">
-              <strong>2023-2025</strong>
-              <p>获得数字文创全国金奖，全平台粉丝 50 万+，参与全国性活动与品牌联名曝光 200 场+。</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="sample-band">
-        <div class="section-inner sample-layout">
-          <div class="sample-frame">
-            <img src="assets/brand-brochure.jpg" alt="MyLoveIsBack 室内使用场景与柯基样片展示" loading="lazy" />
-            <span class="play-chip">柯基样片展示</span>
-          </div>
-          <div class="story-copy">
-            <span class="eyebrow">Experience Demo</span>
-            <h2>从你再次呼唤它名字的那一刻起，陪伴重新开始。</h2>
-            <p class="plain-text">
-              样片展示了宠物数字生命在真实空间中的呈现方式：宠物形象进入全息装置，伴随语音回应和生活化互动，让思念不止停留在回忆里。
-            </p>
-            <p class="plain-text">
-              当前页面已为样片视频预留展示区域。原视频文件较大，建议上线前压缩为网页 MP4 后替换此封面区域。
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section class="docs-band" id="start">
-        <div class="section-inner docs-layout">
-          <div class="docs-copy">
-            <span class="eyebrow">Start Here</span>
-            <h2>扫描二维码进入小程序，绑定设备并填写信息。</h2>
-            <p>
-              你也可以直接查看公司简介与产品使用说明书。详情页已把品牌、功能、操作与技术信息整合为一套可对外沟通的产品页面。
-            </p>
-            <div class="doc-actions">
-              <a class="primary-action" href="assets/docs/product-manual.pdf" target="_blank" rel="noreferrer">查看产品说明书</a>
-              <a class="secondary-action" href="assets/docs/company-profile.pdf" target="_blank" rel="noreferrer">查看公司简介</a>
-            </div>
-          </div>
-          <div class="qr-panel">
-            <img src="assets/qr-wechat.jpg" alt="MyLoveIsBack 小程序二维码" loading="lazy" />
-            <strong>MyLoveIsBack 小程序</strong>
-            <span>扫码绑定设备，开启专属数字生命互动体验。</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer>
-      <div class="footer-inner">
-        <span>© 2026 四川熹伴温度科技有限公司</span>
-        <span>My Love Is Back · Your Pet. Forever Alive.</span>
       </div>
-    </footer>
-  </body>
+    </section>
+
+    <section class="section" id="projects">
+      <div class="container">
+        <div class="manifesto reveal">
+          <div>
+            <p class="kicker">OUR TWO CORE PROJECTS</p>
+            <h2>一个延续回忆，<br>一个守护当下</h2>
+          </div>
+          <blockquote class="manifesto-quote">科技无法改变生命的长度，但可以延续陪伴的温度。</blockquote>
+        </div>
+        <div class="project-grid">
+          <a class="project-card reveal" href="#device">
+            <img src="assets/images/scene-home.jpg" alt="数字生命互动装置居家陪伴场景">
+            <div class="project-content"><span class="project-number">01</span><h3>AI 宠物数字生命<br>互动装置</h3><p>从照片、声音与故事出发，构建会回应、会记忆、会继续成长的专属数字生命。</p><span class="text-link">查看产品详情 <span aria-hidden="true">→</span></span></div>
+          </a>
+          <a class="project-card reveal" href="#membership">
+            <img src="assets/images/member-hero.png" alt="MyLoveIsBack 宠物会员体系形象">
+            <div class="project-content"><span class="project-number">02</span><h3>MyLoveIsBack<br>宠物会员体系</h3><p>以一份年度计划整合健康监测、兽医问诊、就诊协助、消费折扣与保险保障。</p><span class="text-link">查看会员权益 <span aria-hidden="true">→</span></span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="device">
+      <div class="container">
+        <div class="product-intro">
+          <div class="product-shot reveal"><img src="assets/images/product-hero.jpg" alt="MyLoveIsBack 互动装置正面图"></div>
+          <div class="reveal">
+            <p class="kicker">PROJECT 01 · DIGITAL LIFE DEVICE</p>
+            <h2>它不只是音响，<br>是一份会成长的陪伴</h2>
+            <p class="lead">上传宠物照片、声音、故事与成长记忆，构建专属数字形象。当你呼唤它，它会回应；当你分享生活，它会陪伴。</p>
+            <div class="feature-list">
+              <div class="feature"><b>AI 数字生命构建</b><p>结合照片与成长故事，生成专属数字形象。</p></div>
+              <div class="feature"><b>智能语音互动</b><p>自然对话、日常回应，带来真实陪伴感。</p></div>
+              <div class="feature"><b>长期成长记忆</b><p>记录每一次交流，不断丰富专属回忆。</p></div>
+              <div class="feature"><b>云端记忆保存</b><p>安全保存重要资料，让珍贵记忆不随时间消逝。</p></div>
+              <div class="feature"><b>全息立体展示</b><p>高精度 3D 影像，让数字生命被真正看见。</p></div>
+              <div class="feature"><b>专业级音质</b><p>高品质声学系统，让每一次回应更温暖。</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="stat-strip reveal" aria-label="产品规格">
+          <div class="stat"><strong>14.36 cm</strong><span>装置高度</span></div>
+          <div class="stat"><strong>10 × 10 cm</strong><span>机身长宽</span></div>
+          <div class="stat"><strong>Wi-Fi + 蓝牙</strong><span>双连接方式</span></div>
+          <div class="stat"><strong>5V 1A / 5W</strong><span>额定供电与功率</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="kicker reveal">LIVING WITH YOU</p>
+        <h2 class="reveal">在熟悉的空间里，<br>陪伴重新发生</h2>
+        <div class="scene-grid">
+          <figure class="scene reveal"><img src="assets/images/scene-home.jpg" alt="装置居家陪伴场景"><span>居家陪伴</span></figure>
+          <figure class="scene reveal"><img src="assets/images/scene-music.jpg" alt="装置音乐播放场景"><span>音乐播放</span></figure>
+          <figure class="scene reveal"><img src="assets/images/scene-office.jpg" alt="装置办公桌场景"><span>办公放松</span></figure>
+          <figure class="scene reveal"><img src="assets/images/scene-memory.jpg" alt="装置纪念展示场景"><span>纪念展示</span></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="device-guide">
+      <div class="container">
+        <p class="kicker reveal">QUICK START</p>
+        <h2 class="reveal">五步开启互动体验</h2>
+        <p class="lead reveal">从开机、绑定到联网和蓝牙播放，第一次使用也能轻松完成。</p>
+        <div class="steps">
+          <div class="step reveal"><em>STEP 01</em><h3>长按开机</h3><p>听到提示音后，设备进入启动状态。</p></div>
+          <div class="step reveal"><em>STEP 02</em><h3>扫码绑定</h3><p>进入小程序，绑定设备并填写宠物信息。</p></div>
+          <div class="step reveal"><em>STEP 03</em><h3>连接网络</h3><p>联网成功后，呼唤“过来过来”开始互动。</p></div>
+          <div class="step reveal"><em>STEP 04</em><h3>连接蓝牙</h3><p>在手机蓝牙列表连接设备 MLIB。</p></div>
+          <div class="step reveal"><em>STEP 05</em><h3>返回待机</h3><p>短按一次按键，即可返回待机状态。</p></div>
+        </div>
+        <div class="key-guide reveal" aria-label="按键操作说明">
+          <div class="key"><b>长按</b><span>开机 / 关机</span></div>
+          <div class="key"><b>单击</b><span>打断当前对话</span></div>
+          <div class="key"><b>双击</b><span>断开蓝牙连接</span></div>
+          <div class="key"><b>三击</b><span>进入配网模式</span></div>
+          <div class="key"><b>四击</b><span>恢复出厂设置</span></div>
+        </div>
+        <div class="hero-actions reveal"><a class="button button-light" href="assets/docs/product-manual.pdf" target="_blank" rel="noreferrer">打开完整产品说明书</a><a class="button button-secondary" style="color:#fff;border-color:rgba(255,255,255,.22);background:transparent" href="assets/images/product-detail.png" target="_blank" rel="noreferrer">查看产品详情长图</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="membership">
+      <div class="container">
+        <div class="member-hero">
+          <div class="member-image reveal"><img src="assets/images/member-hero.png" alt="MyLoveIsBack 宠物会员体系"></div>
+          <div class="reveal">
+            <p class="kicker">PROJECT 02 · PET MEMBERSHIP</p>
+            <h2>养宠一省到底，<br>一键安心</h2>
+            <div class="member-price"><strong>¥360</strong><span>/ 年</span></div>
+            <span class="value-note">每天不到 1 元 · 综合感知价值 1500 元以上</span>
+            <p class="lead" style="margin-top:24px">把高频又分散的养宠需求整合进一份年度计划：日常监测、专业问诊、紧急就医、消费优惠与保障服务，一站覆盖。</p>
+            <div class="member-points">
+              <div class="member-point"><i>01</i><div><h3>超低门槛</h3><p>降低家庭获得持续养宠保障的成本。</p></div></div>
+              <div class="member-point"><i>02</i><div><h3>刚需全覆盖</h3><p>从健康管理到就医、消费与终极关怀。</p></div></div>
+              <div class="member-point"><i>03</i><div><h3>持续更新</h3><p>更多会员专属福利将随服务生态持续增加。</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <p class="kicker reveal">CORE MEMBER BENEFITS</p>
+        <h2 class="reveal">一份会员，六重核心权益</h2>
+        <div class="benefit-grid">
+          <article class="benefit-card featured reveal"><span class="tag">价值 1000+</span><h3>智能监测项圈免费领</h3><p>GPS 定位、心率、温度、体动与健康报告，帮助降低走失风险，及时关注身体变化。</p></article>
+          <article class="benefit-card reveal"><span class="tag">全年不限次</span><h3>专业兽医在线问诊</h3><p>合作医院专业兽医提供全年咨询，日常疑问及时解答。</p></article>
+          <article class="benefit-card reveal"><span class="tag">紧急更从容</span><h3>合作医院优先就诊</h3><p>全国合作医院支持快速预约，紧急情况减少等待。</p></article>
+          <article class="benefit-card reveal"><span class="tag">全年优惠</span><h3>会员商城最低五折</h3><p>覆盖食品、药品与日常用品，越买越省。</p></article>
+          <article class="benefit-card reveal"><span class="tag">价值 100 元</span><h3>赠送宠物平安保险</h3><p>合作医院 5000+，覆盖多类疾病及意外，具体赔付以正式保险条款为准。</p></article>
+          <article class="benefit-card reveal"><span class="tag">续费专享</span><h3>高端宠物火化服务</h3><p>第二年续费会员专享，让告别也能得到体面、温柔的照顾。</p></article>
+        </div>
+        <div class="collar-showcase reveal">
+          <img src="assets/images/smart-collar.png" alt="宠物智能健康监测项圈示意图">
+          <div><p class="kicker">SMART HEALTH COLLAR</p><h2>看得见位置，<br>也看得见健康趋势</h2><p class="lead">智能项圈承担会员体系中的前端监测入口。定位与健康数据结合，让宠物主人更早发现异常，也为后续问诊提供参考。</p><p style="color:var(--muted);font-size:13px">* 图片为功能示意，实际款式与功能以正式交付及服务说明为准。</p></div>
+        </div>
+        <div class="hero-actions reveal"><a class="button button-primary" href="assets/docs/member-handbook.pdf" target="_blank" rel="noreferrer">打开完整会员手册</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container brand-section">
+        <div class="reveal">
+          <p class="kicker">ABOUT MYLOVEISBACK</p>
+          <h2>让每一份珍贵陪伴，<br>被记录、被保存、被延续</h2>
+          <p class="lead">四川熹伴温度科技有限公司是一家专注于数字生命与情感科技的创新品牌。我们通过 AI 数字生命技术、智能交互系统与数字记忆存储能力，重新理解人与宠物共生的未来。</p>
+          <div class="timeline">
+            <div class="timeline-item"><b>2021</b><p>启动研发，取得专利证书并同步开发第一代数字化音响系统。</p></div>
+            <div class="timeline-item"><b>2022</b><p>产品投入市场，获得广泛传播与商业验证。</p></div>
+            <div class="timeline-item"><b>2023—2025</b><p>持续推进数字文创、AI 技术、全息互动产品与宠物服务生态落地。</p></div>
+          </div>
+        </div>
+        <div class="brand-vision-panel reveal">
+          <blockquote>“通过科技与情感的融合，让每一份珍贵的陪伴都能够被记录、被保存、被延续。”<span>MYLOVEISBACK · 使命与愿景</span></blockquote>
+          <div class="capability-grid" aria-label="品牌核心能力">
+            <div class="capability"><b>AI 数字生命引擎</b><span>智能互动、长期记忆与行为成长</span></div>
+            <div class="capability"><b>全息显示技术</b><span>将数字生命带回现实空间</span></div>
+            <div class="capability"><b>智能交互系统</b><span>自然语音、生活陪伴与个性化回应</span></div>
+            <div class="capability"><b>宠物服务生态</b><span>健康管理、医疗协作与会员保障</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="faq">
+      <div class="container">
+        <p class="kicker reveal" style="text-align:center">FREQUENTLY ASKED QUESTIONS</p>
+        <h2 class="reveal" style="text-align:center">常见问题</h2>
+        <div class="faq-list">
+          <div class="faq-item reveal"><button class="faq-question" type="button" aria-expanded="false"><span>数字生命装置会替代真实宠物吗？</span><span aria-hidden="true">＋</span></button><div class="faq-answer"><p>不会。它不是替代，而是以数字方式保存照片、声音、故事和互动记忆，为思念与纪念提供一种新的承载方式。</p></div></div>
+          <div class="faq-item reveal"><button class="faq-question" type="button" aria-expanded="false"><span>第一次使用装置复杂吗？</span><span aria-hidden="true">＋</span></button><div class="faq-answer"><p>按照“开机—扫码绑定—联网—呼唤互动”的流程即可开始体验；蓝牙连接用于音乐等播放功能，完整操作可查看产品说明书。</p></div></div>
+          <div class="faq-item reveal"><button class="faq-question" type="button" aria-expanded="false"><span>会员 360 元包含哪些服务？</span><span aria-hidden="true">＋</span></button><div class="faq-answer"><p>当前核心权益包括智能监测项圈、全年兽医问诊、合作医院优先就诊、商城折扣、宠物保险及续费专享火化服务。具体服务范围、可用地区和条款以购买时的正式协议为准。</p></div></div>
+          <div class="faq-item reveal"><button class="faq-question" type="button" aria-expanded="false"><span>数据与隐私如何处理？</span><span aria-hidden="true">＋</span></button><div class="faq-answer"><p>宠物资料与互动记忆用于构建专属数字体验。正式使用时请以小程序或服务协议中展示的隐私政策、数据存储与授权说明为准。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="resources">
+      <div class="container resources">
+        <div class="reveal">
+          <p class="kicker">RESOURCES & CONTACT</p>
+          <h2>继续了解，<br>或开启你的体验</h2>
+          <p class="lead">所有核心资料已经整理在这里，方便客户、合作伙伴和渠道方进一步了解。</p>
+          <div class="resource-links">
+            <a class="resource-link" href="assets/docs/product-manual.pdf" target="_blank" rel="noreferrer"><span>产品使用说明书</span><small>PDF ↗</small></a>
+            <a class="resource-link" href="assets/docs/member-handbook.pdf" target="_blank" rel="noreferrer"><span>宠物会员手册</span><small>PDF ↗</small></a>
+            <a class="resource-link" href="assets/docs/company-profile.pdf" target="_blank" rel="noreferrer"><span>公司介绍</span><small>PDF ↗</small></a>
+          </div>
+        </div>
+        <aside class="contact-card reveal">
+          <p class="kicker" style="color:#e5bc8f">GET IN TOUCH</p>
+          <h2 style="font-size:38px">期待与你相遇</h2>
+          <p style="color:rgba(255,255,255,.7)">扫描二维码进入体验，也欢迎品牌、渠道、技术与公益伙伴与我们联系。</p>
+          <div class="qr"><img src="assets/images/qr-wechat.jpg" alt="MyLoveIsBack 小程序二维码"><div><strong>扫码开启体验</strong><br><span style="color:rgba(255,255,255,.62);font-size:13px">进入 MyLoveIsBack 小程序</span></div></div>
+          <div class="contact-list">四川 · 成都 · 武侯<a href="tel:17828145547">178-2814-5547</a><a href="mailto:swy4997@gmail.com">swy4997@gmail.com</a></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner"><span>© 2026 四川熹伴温度科技有限公司 · MyLoveIsBack</span><span>Love stays forever. I'll be here in another way by your side.</span></div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menu-button');
+    const navLinks = document.getElementById('nav-links');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? '×' : '☰';
+      document.body.classList.toggle('menu-open', open);
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.textContent = '☰';
+      document.body.classList.remove('menu-open');
+    }));
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        const item = button.closest('.faq-item');
+        const willOpen = !item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+        });
+        item.classList.toggle('open', willOpen);
+        button.setAttribute('aria-expanded', String(willOpen));
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: .08 });
+    document.querySelectorAll('.reveal').forEach(element => observer.observe(element));
+  </script>
+</body>
 </html>
